@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>En vivo · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="vivo" class="app">
+  <header class="titlebar">
+    <svg class="app-icon" aria-hidden="true" width="18" height="18"><use href="icons.svg#brand"></use></svg>
+    <h1>Conteo</h1>
+    <div class="tb-spacer"></div>
+    <div class="tb-actions" role="group" aria-label="Cámara">
+      <div class="seg"><button type="button" aria-pressed="true">CAM-01 alta</button><button type="button" aria-pressed="false">CAM-02 baja</button></div>
+    </div>
+  </header>
+
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <a class="brand" href="index.html"><svg aria-hidden="true" width="20" height="20"><use href="icons.svg#brand"></use></svg> Conteo</a>
+    <div class="nav-cap">Operación</div>
+    <a class="nav-it" data-p="hoy" href="index.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#hoy"></use></svg> Hoy</a>
+    <a class="nav-it" data-p="vivo" href="vivo.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#vivo"></use></svg> En vivo</a>
+    <a class="nav-it" data-p="guia" href="guia.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#guia"></use></svg> Guía</a>
+    <div class="nav-cap">Sistema</div>
+    <a class="nav-it" data-p="config" href="configuracion.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#ajustes"></use></svg> Ajustes</a>
+    <a class="nav-it" data-p="diag" href="diagnostico.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#camaras"></use></svg> Cámaras</a>
+    <a class="nav-it" data-p="cal" href="calibrar.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#calibrar"></use></svg> Calibrar</a>
+    <div class="side-foot">IA lista · CAM-01 en línea · CAM-02 en línea (hace 4 s)</div>
+  </aside>
+
+  <main class="content">
+    <div class="scroll">
+      <div class="content-header">
+        <div><h2>En vivo</h2><p>CAM-01 · alta · <span class="sample">Datos de muestra</span></p></div>
+      </div>
+
+      <div class="monitor">
+        <div class="monitor-screen">
+          <svg class="base" viewBox="0 0 640 360" role="img" aria-label="Vista en vivo de CAM-01"><rect width="640" height="360" fill="#8FA9C4"/><rect y="230" width="640" height="130" fill="#5F6369"/><polygon points="120,330 300,230 520,230 620,330" fill="none" stroke="#0A84FF" stroke-width="4"/><path d="M310 320L310 250" stroke="#30D158" stroke-width="6"/><path d="M310 240l-12 18h24z" fill="#30D158"/><rect x="330" y="240" width="110" height="56" rx="4" fill="#3E5C76"/><circle cx="352" cy="302" r="12" fill="#1D1D1F"/><circle cx="418" cy="302" r="12" fill="#1D1D1F"/></svg>
+          <div class="monitor-overlay">
+            <span class="monitor-dot live"></span>
+            <span>CAM-01 · 25 fps · <span id="vivoClock">--:--:--</span></span>
+          </div>
+        </div>
+        <div class="monitor-bar">
+          <div class="legend">
+            <span><i class="sw" style="background:#0A84FF"></i>Zona de conteo</span>
+            <span><i class="sw" style="background:#30D158"></i>Flecha de entrada</span>
+            <span><i class="sw" style="background:#FF453A"></i>Vehículo detectado</span>
+            <span>Área = tamaño de lo que se mueve. Si no llega al mínimo de Calibrar, no se cuenta.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="group" style="margin-top:16px">
+        <div class="g-head"><h3>Estado</h3></div>
+        <div class="g-body">
+          <p class="status" style="margin:0">El conteo está mirando la cámara. Última actualización: <span id="vivoClock2">--:--:--</span>.</p>
+        </div>
+      </div>
+
+      <div class="group" style="margin-top:16px">
+        <div class="g-head"><h3>Últimos pasos de hoy</h3></div>
+        <table class="data" aria-label="Últimos pasos">
+          <tbody>
+            <tr><td><b style="color:var(--ok)">Entró</b> a las 14:32:15 · Cargado · ABC-123</td></tr>
+            <tr><td><b style="color:var(--warn)">Salió</b> a las 13:15:42 · Por clasificar</td></tr>
+            <tr><td><b style="color:var(--ok)">Entró</b> a las 11:08:20 · No es camión · MOTO-01</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>

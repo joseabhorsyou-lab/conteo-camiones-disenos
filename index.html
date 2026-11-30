@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas — Conteo de camiones</title>
+<style>
+  :root{--page:#f5f5f7;--card:#fff;--text:#1d1d1f;--text2:#86868b;--accent:#0071e3;--sep:#d2d2d7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--page);color:var(--text);line-height:1.5}
+  .wrap{max-width:900px;margin:0 auto;padding:48px 24px}
+  h1{font-size:32px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+  p.lead{color:var(--text2);margin:0 0 32px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  a.card{display:block;background:var(--card);border:1px solid var(--sep);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:transform .12s ease-out,box-shadow .12s ease-out}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .card h2{font-size:18px;font-weight:600;margin:0 0 6px}
+  .card p{font-size:14px;color:var(--text2);margin:0}
+  .tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:rgba(0,113,227,.08);border-radius:20px;padding:3px 10px;margin-bottom:10px}
+  footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--sep);font-size:13px;color:var(--text2)}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Propuestas de interfaz</h1>
+    <p class="lead">Cinco personalidades distintas para el conteo de camiones. Todas pasan el detector anti-slop y conservan la misma funcionalidad.</p>
+    <div class="grid">
+      <a class="card" href="propuesta-1/index.html">
+        <span class="tag">Master</span>
+        <h2>Propuesta 1 — macOS nativa</h2>
+        <p>Lenguaje de Apple: gris, azul sistema, bordes suaves. Modo claro/oscuro automático.</p>
+      </a>
+      <a class="card" href="propuesta-2/index.html">
+        <span class="tag">Terminal</span>
+        <h2>Propuesta 2 — Consola</h2>
+        <p>Tipografía monoespaciada, fondo negro, acento verde. Estilo Console.app / terminal.</p>
+      </a>
+      <a class="card" href="propuesta-3/index.html">
+        <span class="tag">Industrial</span>
+        <h2>Propuesta 3 — SCADA</h2>
+        <p>Tema claro con bordes gruesos, indicadores de estado marcados, densidad media-alta.</p>
+      </a>
+      <a class="card" href="propuesta-4/index.html">
+        <span class="tag">Aire</span>
+        <h2>Propuesta 4 — Dashboard</h2>
+        <p>Mucho espacio, cards blancas, tipografía generosa, acento azul cielo.</p>
+      </a>
+      <a class="card" href="propuesta-5/index.html">
+        <span class="tag">Patio</span>
+        <h2>Propuesta 5 — Compacta</h2>
+        <p>Datos densos, colores de alta visibilidad, tema oscuro con acento ámbar.</p>
+      </a>
+    </div>
+    <footer>
+      Abrir la propuesta y navegar con el menú lateral. Las capturas de pantalla están en <code>.impeccable/review/</code>.
+    </footer>
+  </div>
+</body>
+</html>

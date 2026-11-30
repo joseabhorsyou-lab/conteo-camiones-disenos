@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Cámaras · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="diag" class="app">
+  <header class="titlebar">
+    <svg class="app-icon" aria-hidden="true" width="18" height="18"><use href="icons.svg#brand"></use></svg>
+    <h1>Conteo</h1>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <a class="brand" href="index.html"><svg aria-hidden="true" width="20" height="20"><use href="icons.svg#brand"></use></svg> Conteo</a>
+    <div class="nav-cap">Operación</div>
+    <a class="nav-it" data-p="hoy" href="index.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#hoy"></use></svg> Hoy</a>
+    <a class="nav-it" data-p="vivo" href="vivo.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#vivo"></use></svg> En vivo</a>
+    <a class="nav-it" data-p="guia" href="guia.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#guia"></use></svg> Guía</a>
+    <div class="nav-cap">Sistema</div>
+    <a class="nav-it" data-p="config" href="configuracion.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#ajustes"></use></svg> Ajustes</a>
+    <a class="nav-it" data-p="diag" href="diagnostico.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#camaras"></use></svg> Cámaras</a>
+    <a class="nav-it" data-p="cal" href="calibrar.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#calibrar"></use></svg> Calibrar</a>
+    <div class="side-foot">IA lista · CAM-01 en línea · CAM-02 en línea (hace 4 s)</div>
+  </aside>
+
+  <main class="content">
+    <div class="scroll">
+      <div class="content-header">
+        <div><h2>Cámaras</h2><p>Comprobá red, clave, video, foto y hora. Tarda unos 15 segundos y no cambia nada. · <span class="sample">Datos de muestra</span></p></div>
+      </div>
+
+      <form id="diagForm" action="#">
+        <button class="btn primary" id="diagBtn" type="submit">Revisar ahora</button>
+        <div class="group" style="margin-top:16px">
+          <div class="g-body">
+            <progress id="diagBar" value="0" max="100" hidden style="width:100%">0%</progress>
+            <div id="diagEmpty" style="text-align:center;padding:24px 12px">
+              <svg aria-hidden="true" width="32" height="32" style="margin:0 auto 10px;color:var(--text2)"><use href="icons.svg#camaras"></use></svg>
+              <p class="status" id="diagTxt" role="status" style="margin:0">Todavía no se revisó. Apretá <b>Revisar ahora</b> para comprobar red, clave, video, foto y hora.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="diagRes" data-sample="true" hidden>
+          <div class="group">
+            <div class="g-head"><h3>CAM-01 · alta · 192.168.1.10 · canal 1</h3></div>
+            <div class="g-row"><label>Red</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK · 12 ms</span></div>
+            <div class="g-row"><label>Usuario y clave</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK</span></div>
+            <div class="g-row"><label>Video</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK · 25 fps</span></div>
+            <div class="g-row"><label>Foto grande</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> 2592 × 1944</span></div>
+            <div class="g-row" style="border-bottom:0"><label>Hora</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK · 0,3 s</span></div>
+          </div>
+
+          <div class="group" style="margin-top:16px">
+            <div class="g-head"><h3>CAM-02 · baja · 192.168.1.10 · canal 2</h3></div>
+            <div class="g-row"><label>Red</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK · 14 ms</span></div>
+            <div class="g-row"><label>Usuario y clave</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK</span></div>
+            <div class="g-row"><label>Video</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> OK · 25 fps</span></div>
+            <div class="g-row"><label>Foto grande</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> 2592 × 1944</span></div>
+            <div class="g-row" style="border-bottom:0"><label>Hora</label><span class="badge warn"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#warn"></use></svg> Diferencia 1,2 s</span></div>
+          </div>
+
+          <div class="group" style="margin-top:16px">
+            <div class="g-head"><h3>IA local</h3></div>
+            <div class="g-row" style="border-bottom:0"><label>Modelo de carga y placas</label><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> Cargado · responde</span></div>
+          </div>
+
+          <div class="help" style="color:var(--warn);background:rgba(255,149,0,.1);border:1px solid rgba(255,149,0,.2)">
+            1 cosa por revisar: la hora de CAM-02. <a href="configuracion.html">Abrir Ajustes</a> · Última revisión: 29/11/2026 14:30 (muestra).
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>

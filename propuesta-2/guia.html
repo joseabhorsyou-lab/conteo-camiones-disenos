@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Guía · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="guia" class="app">
+  <header class="titlebar">
+    <svg class="app-icon" aria-hidden="true" width="18" height="18"><use href="icons.svg#brand"></use></svg>
+    <h1>Conteo</h1>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <a class="brand" href="index.html"><svg aria-hidden="true" width="20" height="20"><use href="icons.svg#brand"></use></svg> Conteo</a>
+    <div class="nav-cap">Operación</div>
+    <a class="nav-it" data-p="hoy" href="index.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#hoy"></use></svg> Hoy</a>
+    <a class="nav-it" data-p="vivo" href="vivo.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#vivo"></use></svg> En vivo</a>
+    <a class="nav-it" data-p="guia" href="guia.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#guia"></use></svg> Guía</a>
+    <div class="nav-cap">Sistema</div>
+    <a class="nav-it" data-p="config" href="configuracion.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#ajustes"></use></svg> Ajustes</a>
+    <a class="nav-it" data-p="diag" href="diagnostico.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#camaras"></use></svg> Cámaras</a>
+    <a class="nav-it" data-p="cal" href="calibrar.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#calibrar"></use></svg> Calibrar</a>
+    <div class="side-foot">IA lista · CAM-01 en línea · CAM-02 en línea (hace 4 s)</div>
+  </aside>
+
+  <main class="content">
+    <div class="scroll">
+      <div class="content-header">
+        <div><h2>Guía</h2><p>Puesta en marcha, en orden · <span class="sample">Datos de muestra</span></p></div>
+      </div>
+
+      <div class="group">
+        <div class="g-head"><h3>5 de 7 pasos listos</h3><p>El conteo se reinicia solo cuando guardás cambios en Ajustes o Calibrar.</p></div>
+        <div class="g-body">
+          <progress value="5" max="7" style="width:100%;margin-bottom:12px" aria-label="5 de 7 pasos listos">5 de 7</progress>
+        </div>
+      </div>
+
+      <div class="group" style="margin-top:16px">
+        <div class="g-row"><div><label>Conectar las cámaras</label><div class="meta">Red y clave del NVR o de cada cámara.</div></div><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> Listo</span><a class="btn sm" href="configuracion.html">Abrir</a></div>
+        <div class="g-row"><div><label>Revisar las cámaras</label><div class="meta">Red, clave, video, foto grande y hora.</div></div><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> Listo</span><a class="btn sm" href="diagnostico.html">Abrir</a></div>
+        <div class="g-row"><div><label>Marcar la zona y la flecha</label><div class="meta">Con clics sobre la imagen de CAM-01.</div></div><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> Listo</span><a class="btn sm" href="calibrar.html">Abrir</a></div>
+        <div class="g-row"><div><label>Medir la placa</label><div class="meta">Dos clics sobre una placa: 130 píxeles o más.</div></div><span class="badge warn"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#warn"></use></svg> Pendiente</span><a class="btn sm" href="calibrar.html#placa">Abrir</a></div>
+        <div class="g-row"><div><label>Probar el conteo</label><div class="meta">Mirar En vivo mientras pasan 2 o 3 camiones.</div></div><span class="badge warn"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#warn"></use></svg> Esperando</span><a class="btn sm" href="vivo.html">Abrir</a></div>
+        <div class="g-row"><div><label>IA de carga y placas</label><div class="meta">Marca solo; se confirma o corrige en Hoy.</div></div><span class="badge ok"><svg aria-hidden="true" width="12" height="12"><use href="icons.svg#check"></use></svg> Listo</span><a class="btn sm" href="index.html">Abrir</a></div>
+        <div class="g-row" style="border-bottom:0"><div><label>Respaldo en el disco T7</label><div class="meta">Copia diaria; se prepara una sola vez.</div></div><span class="badge">Pendiente</span></div>
+      </div>
+
+      <div class="group" style="margin-top:16px">
+        <div class="g-head"><h3>Uso diario</h3></div>
+        <div class="g-body">
+          <p class="status" style="margin:0">En Hoy están los totales y cada camión con su foto. Se marca Cargado, Vacío o No es camión.</p>
+          <div style="margin-top:12px"><a class="btn primary" href="index.html">Ir a Hoy</a></div>
+        </div>
+      </div>
+
+      <p class="status">Versión a1b2c3 · instalada el 29/11/2026 (muestra).</p>
+    </div>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>

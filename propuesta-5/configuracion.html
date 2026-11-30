@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ajustes · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="config" class="app">
+  <header class="titlebar">
+    <svg class="app-icon" aria-hidden="true" width="18" height="18"><use href="icons.svg#brand"></use></svg>
+    <h1>Conteo</h1>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <a class="brand" href="index.html"><svg aria-hidden="true" width="20" height="20"><use href="icons.svg#brand"></use></svg> Conteo</a>
+    <div class="nav-cap">Operación</div>
+    <a class="nav-it" data-p="hoy" href="index.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#hoy"></use></svg> Hoy</a>
+    <a class="nav-it" data-p="vivo" href="vivo.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#vivo"></use></svg> En vivo</a>
+    <a class="nav-it" data-p="guia" href="guia.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#guia"></use></svg> Guía</a>
+    <div class="nav-cap">Sistema</div>
+    <a class="nav-it" data-p="config" href="configuracion.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#ajustes"></use></svg> Ajustes</a>
+    <a class="nav-it" data-p="diag" href="diagnostico.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#camaras"></use></svg> Cámaras</a>
+    <a class="nav-it" data-p="cal" href="calibrar.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#calibrar"></use></svg> Calibrar</a>
+    <div class="side-foot">IA lista · CAM-01 en línea · CAM-02 en línea (hace 4 s)</div>
+  </aside>
+
+  <main class="content">
+    <div class="scroll">
+      <div class="content-header">
+        <div><h2>Ajustes</h2><p>Protegido con PIN · Hoy, En vivo y Guía quedan libres · <span class="sample">Datos de muestra</span></p></div>
+      </div>
+
+      <form id="cfgForm" action="#">
+        <div class="group">
+          <div class="g-head"><h3>Conexión de las cámaras</h3><p>Dónde están conectadas. El canal es el número de la cámara en el NVR.</p></div>
+          <div class="g-body">
+            <div class="g-row" style="padding:12px 16px">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="modo" value="nvr" checked> Al NVR (cámaras → NVR → switch → mini PC)</label>
+            </div>
+            <div class="g-row" style="padding:12px 16px;border-top:1px solid var(--sep2)">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="modo" value="switch"> Al switch (cámaras → switch; NVR y mini PC en paralelo)</label>
+            </div>
+            <div id="fNvr" style="padding:12px 16px;border-top:1px solid var(--sep2);background:var(--elevated)">
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+                <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">IP del NVR</label><input class="tfield" name="ip_nvr" value="192.168.1.10" inputmode="decimal"></div>
+                <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">CAM-01 (alta)</label><select class="tfield" name="canal_alta"><option selected>Canal 1</option><option>Canal 2</option><option>Canal 3</option><option>Canal 4</option></select></div>
+                <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">CAM-02 (baja)</label><select class="tfield" name="canal_baja"><option>Canal 1</option><option selected>Canal 2</option><option>Canal 3</option><option>Canal 4</option></select></div>
+              </div>
+            </div>
+            <div id="fSwitch" hidden style="padding:12px 16px;border-top:1px solid var(--sep2);background:var(--elevated)">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">IP de CAM-01 (alta)</label><input class="tfield" name="ip_alta" value="192.168.1.11" inputmode="decimal"></div>
+                <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">IP de CAM-02 (baja)</label><input class="tfield" name="ip_baja" value="192.168.1.12" inputmode="decimal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" style="margin-top:16px">
+          <div class="g-head"><h3>Usuario y clave</h3><p>Con cámaras en el NVR, son el usuario y la clave del NVR.</p></div>
+          <div class="g-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">Usuario</label><input class="tfield" name="usuario" value="admin" autocomplete="username"></div>
+            <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">Clave</label><input class="tfield" name="clave" type="password" placeholder="Guardada — escribe solo para cambiarla" autocomplete="new-password"></div>
+          </div>
+        </div>
+
+        <div class="group" style="margin-top:16px">
+          <div class="g-head"><h3>PIN de protección</h3><p>Con PIN, se pide para Ajustes, Cámaras y Calibrar. Sin PIN, todo queda libre.</p></div>
+          <div class="g-body" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end">
+            <div><label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">PIN nuevo</label><input class="tfield" name="pin" type="password" inputmode="numeric" placeholder="Sin PIN" autocomplete="new-password"></div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer"><input type="checkbox" name="quitar_pin"> Quitar el PIN actual</label>
+          </div>
+        </div>
+
+        <div id="cfgErr" class="help" style="color:var(--bad);background:rgba(255,59,48,.1);border:1px solid rgba(255,59,48,.2)" role="alert" hidden></div>
+        <div id="cfgOk" class="help" style="color:var(--ok);background:rgba(52,199,89,.1);border:1px solid rgba(52,199,89,.2)" hidden>Guardado. El conteo se reinicia solo con lo nuevo. Siguiente: <a href="diagnostico.html">revisar cámaras</a>.</div>
+        <div id="cfgToast" class="toast" role="status" aria-live="polite" hidden><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#check"></use></svg> Cambios guardados</div>
+        <div style="margin-top:16px"><button class="btn primary" type="submit">Guardar cambios</button></div>
+      </form>
+    </div>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>

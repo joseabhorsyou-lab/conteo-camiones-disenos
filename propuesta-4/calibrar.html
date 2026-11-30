@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Calibrar · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cal" class="app">
+  <header class="titlebar">
+    <svg class="app-icon" aria-hidden="true" width="18" height="18"><use href="icons.svg#brand"></use></svg>
+    <h1>Conteo</h1>
+    <div class="tb-spacer"></div>
+  </header>
+
+  <aside class="sidebar" role="navigation" aria-label="Secciones">
+    <a class="brand" href="index.html"><svg aria-hidden="true" width="20" height="20"><use href="icons.svg#brand"></use></svg> Conteo</a>
+    <div class="nav-cap">Operación</div>
+    <a class="nav-it" data-p="hoy" href="index.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#hoy"></use></svg> Hoy</a>
+    <a class="nav-it" data-p="vivo" href="vivo.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#vivo"></use></svg> En vivo</a>
+    <a class="nav-it" data-p="guia" href="guia.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#guia"></use></svg> Guía</a>
+    <div class="nav-cap">Sistema</div>
+    <a class="nav-it" data-p="config" href="configuracion.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#ajustes"></use></svg> Ajustes</a>
+    <a class="nav-it" data-p="diag" href="diagnostico.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#camaras"></use></svg> Cámaras</a>
+    <a class="nav-it" data-p="cal" href="calibrar.html"><svg aria-hidden="true" width="16" height="16"><use href="icons.svg#calibrar"></use></svg> Calibrar</a>
+    <div class="side-foot">IA lista · CAM-01 en línea · CAM-02 en línea (hace 4 s)</div>
+  </aside>
+
+  <main class="content">
+    <div class="scroll">
+      <div class="content-header">
+        <div><h2>Calibrar</h2><p>Protegido con PIN · <span class="sample">Datos de muestra</span></p></div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Modo de calibración" style="display:flex;gap:4px;border-bottom:1px solid var(--sep);margin-bottom:16px">
+        <button class="tb-btn" role="tab" id="tabZona" aria-selected="true" aria-controls="secZona" style="border-radius:0;border-bottom:2px solid var(--accent);margin-bottom:-1px;background:transparent">Zona y flecha · CAM-01</button>
+        <button class="tb-btn" role="tab" id="tabPlaca" aria-selected="false" aria-controls="secPlaca" style="border-radius:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent">Medir placa · CAM-02</button>
+      </nav>
+
+      <section id="secZona" role="tabpanel" aria-labelledby="tabZona">
+        <div class="group">
+          <div class="g-body">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <button class="btn" id="bZona" aria-pressed="true">Dibujar zona</button>
+              <button class="btn" id="bFlecha" aria-pressed="false">Dibujar flecha</button>
+              <button class="btn" id="bDeshacer">Deshacer punto</button>
+              <button class="btn primary" id="bGuardar">Guardar</button>
+            </div>
+            <p class="help" id="ayuda" role="status">Hacé clic siguiendo el borde de la vía, punto por punto (3 o más).</p>
+            <div class="canvas-wrap padded" style="max-width:640px">
+              <svg class="base" id="foto" viewBox="0 0 640 360" role="img" aria-label="Imagen de CAM-01 para calibrar"><rect width="640" height="360" fill="#8FA9C4"/><rect y="230" width="640" height="130" fill="#5F6369"/><rect x="60" y="60" width="120" height="60" fill="#7C93AB"/><rect x="330" y="240" width="110" height="56" rx="4" fill="#3E5C76"/><circle cx="352" cy="302" r="12" fill="#1D1D1F"/><circle cx="418" cy="302" r="12" fill="#1D1D1F"/></svg>
+              <canvas id="capa"></canvas>
+            </div>
+            <div class="legend">
+              <span><i class="sw" style="background:#0A84FF"></i>Zona de conteo</span>
+              <span><i class="sw" style="background:#30D158"></i>Flecha de entrada</span>
+              <span><i class="sw" style="background:#FF453A"></i>Trazo actual</span>
+            </div>
+            <div style="max-width:320px;margin-top:12px">
+              <label style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">Tamaño mínimo de un vehículo: <output id="areaTxt" for="area">2,0 %</output></label>
+              <input type="range" id="area" min="0.5" max="15" step="0.5" value="2" style="width:100%">
+              <p class="status" style="font-size:12px;margin:4px 0 0">Si no detecta camiones, bajalo; si cuenta personas o motos, subilo.</p>
+            </div>
+            <p class="result" id="resultado" role="status"></p>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn" type="button" onclick="location.reload()">Otra imagen</button>
+              <a class="btn" href="vivo.html">Ver en vivo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="secPlaca" role="tabpanel" aria-labelledby="tabPlaca" hidden>
+        <div class="group">
+          <div class="g-body">
+            <p class="help">Esperá un camión frente a CAM-02 y hacé clic en el borde izquierdo y derecho de la placa.</p>
+            <div class="canvas-wrap padded" style="max-width:640px">
+              <svg class="base" id="fotoP" viewBox="0 0 640 360" role="img" aria-label="Foto de CAM-02 para medir placa"><rect width="640" height="360" fill="#7E93A8"/><rect y="240" width="640" height="120" fill="#54575C"/><rect x="230" y="150" width="180" height="90" rx="4" fill="#2E3B47"/><rect x="270" y="185" width="100" height="26" rx="3" fill="#E8E4D8"/><text x="320" y="204" text-anchor="middle" font-size="17" font-family="monospace" fill="#1D1D1F">ABC 123</text></svg>
+              <canvas id="capaP"></canvas>
+            </div>
+            <p class="result" id="resultadoP" role="status"></p>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <button class="btn" type="button" onclick="location.reload()">Otra foto</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+<script src="app.js"></script>
+<script src="calibrar.js"></script>
+</body>
+</html>

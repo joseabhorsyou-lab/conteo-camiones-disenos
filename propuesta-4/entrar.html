@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Entrar · Conteo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="" class="app">
+  <main class="content center" style="grid-column:1/-1">
+    <div class="group login">
+      <div class="g-head"><h3>Protegido con PIN</h3></div>
+      <div class="g-body">
+        <p class="status" style="margin-top:0">Escribí el PIN para entrar a Ajustes, Cámaras y Calibrar.</p>
+        <form id="pinForm" action="#">
+          <input type="hidden" id="volver" name="volver" value="/guia">
+          <div style="margin-bottom:12px">
+            <label for="pin" style="display:block;font-size:12px;color:var(--text2);margin-bottom:3px">PIN</label>
+            <input class="tfield" id="pin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="6" autofocus style="font-size:18px;letter-spacing:.3em;text-align:center">
+          </div>
+          <div id="pinErr" class="help" style="color:var(--bad);background:rgba(255,59,48,.1);border:1px solid rgba(255,59,48,.2)" role="alert" hidden></div>
+          <button class="btn primary" type="submit" style="width:100%">Entrar</button>
+        </form>
+        <p class="status" style="margin-bottom:0">Hoy, En vivo y Guía no piden PIN. <a href="index.html" style="color:var(--text);text-decoration:underline">Volver a Hoy</a></p>
+      </div>
+    </div>
+  </main>
+<script src="app.js"></script>
+</body>
+</html>
